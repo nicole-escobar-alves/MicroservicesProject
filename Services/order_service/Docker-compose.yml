@@ -1,0 +1,35 @@
+
+services:
+  order-service:
+    image: maven:3.9-eclipse-temurin-21
+    volumes:
+      - .:/workspace
+      - maven-repo:/root/.m2
+    working_dir: /workspace
+    command: mvn spring-boot:run
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/order_service_db
+      SPRING_DATASOURCE_USERNAME: orderservice
+      SPRING_DATASOURCE_PASSWORD: orderservice
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: order_service_db
+      POSTGRES_USER: orderservice
+      POSTGRES_PASSWORD: orderservice
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U orderservice -d order_service_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  maven-repo:

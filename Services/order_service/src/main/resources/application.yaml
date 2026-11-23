@@ -2,12 +2,13 @@ spring:
   application:
     name: order_service
 
-  #datasource:
-  #  url: jdbc:postgresql://postgres:5432/order_db
-  #  username: postgres
-  #  password: postgres
+  datasource:
+    #url: jdbc:postgresql://PostgreSQL:5432/order_service_db
+    url: jdbc:postgresql://localhost:5432/order_service_db
+    username: orderservice
+    password: orderservice
 
-  #jpa:
-  #  hibernate:
-  #    ddl-auto: update
-  #  show-sql: true
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true

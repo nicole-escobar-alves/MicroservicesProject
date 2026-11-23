@@ -1,31 +1,24 @@
 {
-    "name": "Order Service - Java 21",
+    "name": "Order Service",
 
-    "build": {
-        "dockerfile": "Dockerfile",
-        "context": ".."
-    },
+    "dockerComposeFile": [
+        "../docker-compose.yml"
+    ],
+
+    "service": "order-service",
 
     "workspaceFolder": "/workspace",
-
-    "forwardPorts": [
-        8080
-    ],
 
     "customizations": {
         "vscode": {
             "extensions": [
                 "vscjava.vscode-java-pack",
-                "vmware.vscode-spring-boot",
-                "vscjava.vscode-spring-initializr"
-            ],
-            "settings": {
-                "java.jdt.ls.java.home": "/opt/java/openjdk"
-            }
+                "vmware.vscode-spring-boot"
+            ]
         }
     },
 
-    "postCreateCommand": "mvn dependency:go-offline",
-
-    "remoteUser": "root"
+    "forwardPorts": [
+        8080
+    ]
 }
