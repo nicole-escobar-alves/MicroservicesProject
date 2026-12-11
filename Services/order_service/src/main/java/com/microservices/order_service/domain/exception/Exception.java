@@ -1,4 +1,4 @@
-package com.microservices.order_service.Application.Exception;
+package com.microservices.order_service.domain.exception;
 
 public class Exception extends RuntimeException {
 

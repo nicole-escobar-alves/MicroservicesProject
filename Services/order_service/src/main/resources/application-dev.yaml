@@ -1,0 +1,17 @@
+spring:
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/order_service_db
+    username: orderservice
+    password: orderservice
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: order_user
+    password: order_user
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+  

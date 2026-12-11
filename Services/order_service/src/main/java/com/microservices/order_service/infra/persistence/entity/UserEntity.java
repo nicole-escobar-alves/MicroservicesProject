@@ -1,4 +1,4 @@
-package com.microservices.order_service.Repository.Entity;
+package com.microservices.order_service.infra.persistence.entity;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -8,6 +8,7 @@ import org.hibernate.annotations.CreationTimestamp;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotNull;
@@ -16,21 +17,29 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Getter
-@Setter  
-@Entity()
-@Table(name = "tb_user")
+@Setter
+@Entity
 @NoArgsConstructor
+@Table(name = "tb_user")
 public class UserEntity {
-    @GeneratedValue (generator = "UUID")
+
     @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
-    @NotNull 
-    @Column(unique = true)
+
+    @NotNull
+    @Column(unique = true, nullable = false)
     private String username;
-    @NotNull 
+
+    @NotNull
+    @Column(nullable = false)
     private String name;
-    @NotNull 
+
+    @NotNull
+    @Column(nullable = false)
     private String password;
-    @CreationTimestamp 
+
+    @CreationTimestamp
+   @Column(name = "creation_date_time", nullable = false, updatable = false)
     private LocalDateTime creationDateTime;
 }

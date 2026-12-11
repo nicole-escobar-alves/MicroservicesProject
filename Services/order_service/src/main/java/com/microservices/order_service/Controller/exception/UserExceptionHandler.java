@@ -1,8 +1,6 @@
-package com.microservices.order_service.Controller.ExceptionHandler;
+package com.microservices.order_service.controller.exception;
 
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.HttpStatus;
@@ -12,7 +10,6 @@ import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
-import com.microservices.order_service.Application.Exception.Exception;
 
 @RestControllerAdvice 
 public class UserExceptionHandler {

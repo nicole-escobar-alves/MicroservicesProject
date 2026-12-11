@@ -1,0 +1,6 @@
+Camada	Responsabilidade
+Controller	Receber requisições HTTP e devolver respostas
+Application	Orquestrar os casos de uso
+Domain	Representar regras e conceitos do negócio
+Infrastructure	Implementar acesso ao banco, mensageria e serviços externos
+Config	

@@ -1,10 +1,9 @@
-package com.microservices.order_service.Application.Service;
+package com.microservices.order_service.application.service;
 
 import org.springframework.stereotype.Service;
 
-import com.microservices.order_service.Application.Exception.Exception;
-import com.microservices.order_service.Application.Model.UserModel;
-import com.microservices.order_service.Repository.UserRepository;
+import com.microservices.order_service.domain.model.User;
+import com.microservices.order_service.infra.persistence.repository.UserRepository;
 
 import at.favre.lib.crypto.bcrypt.BCrypt;
 
@@ -19,18 +18,19 @@ public class UserService {
         this.userRepository = userRepository;
     }
  
-    public void createUser(UserModel userModel){
+    public void createUser(User user) {
 
-        boolean existUser = userRepository.existsByUsername(userModel.getUsername());
+        boolean ifExistUser = userRepository.existsByUsername(user.getUsername());
 
-        if (existUser) {throw new Exception("This user already exists.");} 
+        if (ifExistUser) { throw new RuntimeException("This user already exists.");} 
         
-        String passwordHashed = BCrypt.withDefaults()
-            .hashToString(12, userModel.getPassword().toCharArray());
-        
-        userModel.setPassword(passwordHashed);    
+        String encryptedPassword = BCrypt.withDefaults()
+            .hashToString(12, user.getPassword().toCharArray());
+    
 
-        userRepository.save(userModel);
+        user.setPassword(encryptedPassword);    
+
+        userRepository.save(user);
     }
 
 }

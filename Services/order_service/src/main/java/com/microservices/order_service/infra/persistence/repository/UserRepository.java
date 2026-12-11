@@ -1,12 +1,15 @@
-package com.microservices.order_service.Repository;
+package com.microservices.order_service.infra.persistence.repository;
+
+import java.util.Optional;
 
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.microservices.order_service.Application.Model.UserModel;
-import com.microservices.order_service.Repository.Entity.UserEntity;
-import com.microservices.order_service.Repository.Interface.JpaUserRepository;
-import com.microservices.order_service.Repository.Mapper.UserMapper;
+import com.microservices.order_service.domain.model.User;
+import com.microservices.order_service.infra.persistence.entity.UserEntity;
+import com.microservices.order_service.infra.persistence.intefaces.JpaUserRepository;
+import com.microservices.order_service.infra.persistence.mapper.UserMapper;
+
 
 @Repository
 public class UserRepository {
@@ -23,19 +26,25 @@ public class UserRepository {
     }
 
     @Transactional
-    public UserModel save(UserModel user) {
+    public User save(User user) {
 
         UserEntity entity = userMapper.toEntity(user);
         UserEntity savedEntity = jpaRepository.save(entity);
         
         return userMapper.fromEntity(savedEntity);
     }
+
 @   Transactional(readOnly = true) //It's just consult
     public boolean existsByUsername(String username){
 
-        boolean response = jpaRepository.existsByUsername(username);
+        return jpaRepository.existsByUsername(username);
+    }
+    
+    @Transactional
+    public Optional<User> findByUsername(String username){
 
-        return response;
+        return jpaRepository.findByUsername(username)
+            .map(userMapper::fromEntity);
     }
 
 }

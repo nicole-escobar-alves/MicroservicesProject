@@ -1,14 +1,16 @@
 spring:
+  profiles:
+    active: dev
+
   application:
     name: order_service
 
-  datasource:
-    #url: jdbc:postgresql://PostgreSQL:5432/order_service_db
-    url: jdbc:postgresql://localhost:5432/order_service_db
-    username: orderservice
-    password: orderservice
-
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: true
+    
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  
